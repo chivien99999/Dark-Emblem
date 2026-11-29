@@ -242,6 +242,7 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmd, int show) {
             g_caps.dlss_files = dlss_file_exists("nvngx_dlss.dll") && dlss_file_exists("dlss.ini");
             g_caps.fsr_files = dlss_file_exists("amd_fidelityfx_loader_vk.dll") && dlss_file_exists("amd_fidelityfx_upscaler_vk.dll");
             g_caps.dlss_g_files = dlss_file_exists("sl.dlss_g.dll") && dlss_file_exists("nvngx_dlssg.dll");
+            g_caps.dlss_g_legacy_files = dlss_legacy_file_exists("sl.dlss_g.dll") && dlss_legacy_file_exists("nvngx_dlssg.dll");
             g_caps.ffx_fg_files = dlss_file_exists("amd_fidelityfx_framegeneration_vk.dll");
             if (g_caps.dlss_files && g_caps.vendor == 0x10de) {
                 g_caps.dlss_pin_ok = true;

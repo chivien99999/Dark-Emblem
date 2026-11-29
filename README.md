@@ -34,7 +34,7 @@
 - **Zero Developer Tools Needed:** On first setup, `Launcher.exe` automatically downloads a slim, SHA-256 verified portable LLVM archive (`toolchain-win64.zip`, ~62 MB) to compile your binary locally, then automatically removes all temporary build files. **No Visual Studio or Windows SDK required.**
 - **Native Vulkan 1.3 Renderer:** Built on `VK_EXT_shader_object` with offline SPIR-V translation and driver-specific GPU binary packs (`shobjpack`), uncapped framerate with consistent 30-FPS game-logic timing, and adaptive RAM/VRAM scaling for 8 GB–24 GB systems.
 - **Modern Upscaling & Frame Generation:**
-  - **NVIDIA DLSS Super Resolution**, **DLSS Frame Generation**, and **NVIDIA Reflex**
+  - **NVIDIA DLSS Super Resolution**, **DLSS Frame Generation** (RTX 40/50 + separate RTX 20/30 unlock option), and **NVIDIA Reflex**
   - **AMD FidelityFX Super Resolution (FSR 3.1 / FSR 4)** and **FSR Frame Generation**
   - **Optional GPU BC7 Texture Cache** (cuts VRAM footprint by 2–4 GB on 8–12 GB GPUs)
 - **Full Audio & Video:** Native WASAPI audio mixer and AV1/Opus cutscene playback.
@@ -54,7 +54,7 @@
 
 ## Quick Start
 
-1. Download **`DarkEmblem-Setup-v1.1.5.zip`** from the [**Releases**](https://github.com/chivien99999/Dark-Emblem/releases/latest) page and extract it to a folder with at least **40 GB** of free disk space (for example `C:\Games\DarkEmblem`).
+1. Download **`DarkEmblem-Setup-v1.1.6.zip`** from the [**Releases**](https://github.com/chivien99999/Dark-Emblem/releases/latest) page and extract it to a folder with at least **40 GB** of free disk space (for example `C:\Games\DarkEmblem`).
 2. Double-click **`Launcher.exe`**.
 3. Drag and drop your own Switch 2 backup onto the launcher window (or click **Select .nup File...** / **Select exefs+romfs Folder...**).
 4. *(Optional)* Check **Build BC7 Texture Cache** if your GPU has 8–12 GB VRAM.
@@ -109,7 +109,7 @@ cmake --build build-apps --config Release
 
 The core static recompiler, Vulkan 1.3 renderer, shader compiler, and runtime (`bin/engine.dll`, `bin/recompiler.exe`, `bin/nup_tool.exe`, `bin/shobjpack.exe`, `bin/hz_romfs_pack.exe`, `bin/bc7cache.exe`) remain **closed-source proprietary software** (`All Rights Reserved` — see [LICENSE](LICENSE)).
 
-Third-party permissively licensed open-source libraries (SDL3, dav1d, Opus, Zstandard, astcenc, bc7enc, xxHash, Vulkan-Headers, AMD FidelityFX SDK, Capstone, LZ4, LLVM) and vendor-redistributable SDK components (NVIDIA DLSS / Streamline) are credited in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Zero GPL or LGPL components are included.
+Third-party permissively licensed open-source libraries (SDL3, dav1d, Opus, Zstandard, astcenc, bc7enc, xxHash, Vulkan-Headers, AMD FidelityFX SDK, MFGAmpereUnlock, Capstone, LZ4, LLVM) and vendor-redistributable SDK components (NVIDIA DLSS / Streamline) are credited in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Zero GPL or LGPL components are included.
 
 ---
 
