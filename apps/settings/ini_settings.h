@@ -30,6 +30,7 @@ typedef struct {
     LnSetTexCompression tex_compression;
     LnSetTexDetail tex_detail;
     LnSetShaderLoad shader_load;
+    bool vsync;
 } LnUserSettings;
 
 #define LN_SETTINGS_FILE "lantern-settings.ini"

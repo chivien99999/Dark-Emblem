@@ -35,7 +35,7 @@
 - **Native Vulkan 1.3 Renderer:** Built on `VK_EXT_shader_object` with offline SPIR-V translation and driver-specific GPU binary packs (`shobjpack`), uncapped framerate with consistent 30-FPS game-logic timing, and adaptive RAM/VRAM scaling for 8 GB–24 GB systems.
 - **Modern Upscaling & Frame Generation:**
   - **NVIDIA DLSS Super Resolution**, **DLSS Frame Generation**, and **NVIDIA Reflex**
-  - **AMD FidelityFX Super Resolution (FSR 3.1 / FSR 4)** and **FSR Frame Generation** (including decoupled DLSS SR + FSR FG)
+  - **AMD FidelityFX Super Resolution (FSR 3.1 / FSR 4)** and **FSR Frame Generation**
   - **Optional GPU BC7 Texture Cache** (cuts VRAM footprint by 2–4 GB on 8–12 GB GPUs)
 - **Full Audio & Video:** Native WASAPI audio mixer and AV1/Opus cutscene playback.
 - **Single-Title Scope:** Dark Emblem is locked strictly to its single target revision (`v1.2.0 / 131072`) and will not recompile or boot other titles.
@@ -48,13 +48,13 @@
 | :---: | :--- | :--- |
 | <img src="assets/icon_launcher.png" width="36" alt="Launcher" /> | **`Launcher.exe`** | Dark-mode native setup wizard & hub — drag-and-drop backup setup, portable LLVM downloader, Play, Settings, GPU Shader rebuild, and optional BC7 Texture Cache manager. |
 | <img src="assets/icon_play.png" width="36" alt="Play" /> | **`Play.exe`** | Direct launch executable once setup is complete. |
-| <img src="assets/icon_settings.png" width="36" alt="Settings" /> | **`Settings.exe`** | Standalone graphics & upscaler configurator (Display mode, Output resolution, DLSS / FSR 3.1 / FSR 4, Frame Generation, Reflex, Texture Quality). |
+| <img src="assets/icon_settings.png" width="36" alt="Settings" /> | **`Settings.exe`** | Standalone graphics & upscaler configurator (Display mode, Output resolution, VSync, DLSS / FSR 3.1 / FSR 4, Frame Generation, Reflex, Texture Quality). |
 
 ---
 
 ## Quick Start
 
-1. Download **`DarkEmblem-Setup-v1.1.4.zip`** from the [**Releases**](https://github.com/chivien99999/Dark-Emblem/releases/latest) page and extract it to a folder with at least **40 GB** of free disk space (for example `C:\Games\DarkEmblem`).
+1. Download **`DarkEmblem-Setup-v1.1.5.zip`** from the [**Releases**](https://github.com/chivien99999/Dark-Emblem/releases/latest) page and extract it to a folder with at least **40 GB** of free disk space (for example `C:\Games\DarkEmblem`).
 2. Double-click **`Launcher.exe`**.
 3. Drag and drop your own Switch 2 backup onto the launcher window (or click **Select .nup File...** / **Select exefs+romfs Folder...**).
 4. *(Optional)* Check **Build BC7 Texture Cache** if your GPU has 8–12 GB VRAM.

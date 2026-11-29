@@ -267,6 +267,9 @@ uint32_t ln_settings_parse(const char *text, LnUserSettings *s, char *log, size_
                     if (end == v || *end || *v < '0' || *v > '9' || f < 1 || f > LN_SET_MAX_FPS) goto badval;
                     s->fps_limit = (uint16_t)f;
                 }
+            } else if (disp && !strcmp(k, "vsync")) {
+                bit = 14;
+                if (!strcmp(v, "on")) s->vsync = true; else if (!strcmp(v, "off")) s->vsync = false; else goto badval;
             } else if (up && !strcmp(k, "upscaler")) {
                 bit = 2; if ((i = pick(v, k_upscaler, 4)) < 0) goto badval; s->upscaler = (LnSetUpscaler)i;
             } else if (up && !strcmp(k, "quality")) {
@@ -335,6 +338,8 @@ size_t ln_settings_write(const LnUserSettings *s, char *out, size_t cap) {
         "output = %s\n"
         "# uncapped | most frames a second shown, e.g. 30, 60, 120, 144, 165, 240\n"
         "fps_limit = %s\n"
+        "# on | off: vertical sync (VSync) at the final output swapchain (paces normal and generated frames).\n"
+        "vsync = %s\n"
         "\n"
         "[upscaler]\n"
         "# auto (DLSS where it can run, FSR3 otherwise) | dlss (DLSS or nothing) | fsr3 | off\n"
@@ -351,7 +356,7 @@ size_t ln_settings_write(const LnUserSettings *s, char *out, size_t cap) {
         "peak_nits = %s\n"
         "paper_white_nits = %s\n"
         "\n[framegen]\n"
-        "# off | dlss (DLSS Frame Generation, with the DLSS upscaler) | fsr (FSR Frame Generation, with FSR or DLSS upscaler)\n"
+        "# off | dlss (DLSS Frame Generation, with the DLSS upscaler) | fsr (FSR Frame Generation, with the FSR upscaler)\n"
         "# Read once at start-up.\n"
         "frame_generation = %s\n"
         "# on | off: NVIDIA Reflex with DLSS. Always on with DLSS Frame Generation.\n"
@@ -374,7 +379,7 @@ size_t ln_settings_write(const LnUserSettings *s, char *out, size_t cap) {
         "# when_needed: each made from its compiled copy the first time the game uses it (less video memory, a first use\n"
         "# can take a few ms). Nothing is ever compiled while playing. Read once at start-up.\n"
         "loading = %s\n",
-        ln_settings_window_name(s->window), outv, fps, ln_settings_upscaler_name(s->upscaler), ln_settings_quality_name(s->quality), pre, (double)s->sharpness, peak, white,
+        ln_settings_window_name(s->window), outv, fps, s->vsync ? "on" : "off", ln_settings_upscaler_name(s->upscaler), ln_settings_quality_name(s->quality), pre, (double)s->sharpness, peak, white,
         ln_settings_framegen_name(s->framegen), s->reflex ? "on" : "off", ln_settings_tex_compression_name(s->tex_compression),
         ln_settings_tex_detail_name(s->tex_detail), ln_settings_shader_load_name(s->shader_load));
     return n > 0 && (size_t)n < cap ? (size_t)n : 0;
@@ -397,7 +402,7 @@ LnSetUpscaler ln_settings_resolve_upscaler(LnSetUpscaler want, bool dlss_can_run
 bool ln_settings_fg_fits(LnSetFrameGen fg, LnSetUpscaler resolved) {
     return fg == LN_SET_FG_OFF ||
            (fg == LN_SET_FG_DLSS && resolved == LN_SET_UP_DLSS) ||
-           (fg == LN_SET_FG_FSR && (resolved == LN_SET_UP_FSR3 || resolved == LN_SET_UP_DLSS));
+           (fg == LN_SET_FG_FSR && resolved == LN_SET_UP_FSR3);
 }
 bool ln_settings_reflex_on(const LnUserSettings *s, LnSetUpscaler resolved) {
     if (resolved != LN_SET_UP_DLSS) return false;

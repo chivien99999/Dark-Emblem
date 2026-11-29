@@ -279,7 +279,7 @@ int WINAPI WinMain(HINSTANCE hi, HINSTANCE prev, LPSTR cmd, int show) {
         .hIconSm = hIco ? hIco : LoadIcon(NULL, IDI_APPLICATION)
     };
     RegisterClassExA(&wc);
-    RECT rc = { 0, 0, 480, 480 + 38 + 134 + 36 + 36 + 28 + 86 + 86 + 86 + 38 };
+    RECT rc = { 0, 0, 480, 480 + 38 + 134 + 36 + 36 + 28 + 32 + 86 + 86 + 86 + 38 };
     AdjustWindowRect(&rc, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, FALSE);
     g_wnd = CreateWindowExA(0, wc.lpszClassName, "Dark Emblem — Graphics Settings",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
