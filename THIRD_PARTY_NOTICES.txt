@@ -52,7 +52,3 @@ software is included.
 
 13. LZ4 — BSD 2-Clause License
     Copyright (c) 2011-2025 Yann Collet.
-
-14. MFGAmpereUnlock (CUDA Fatbin / PTX SM86 & SM75 Retargeting) — MIT License
-    Copyright (c) MFGAmpereUnlock contributors (nefh/MFGAmpereUnlock-RenoDx).
-    Licensed under the MIT License.

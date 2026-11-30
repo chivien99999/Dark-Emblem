@@ -17,7 +17,7 @@
 
 static const char *const k_window[] = {"windowed", "borderless"};
 static const char *const k_upscaler[] = {"auto", "dlss", "fsr3", "off"};
-static const char *const k_framegen[LN_SET_FG_COUNT] = {"off", "dlss", "fsr", "dlss_legacy"};
+static const char *const k_framegen[] = {"off", "dlss", "fsr"};
 static const char *const k_texcomp[LN_SET_TEX_COUNT] = {"auto", "full", "high", "medium", "low"};
 static const char *const k_texdetail[LN_SET_DETAIL_COUNT] = {"auto", "high", "medium", "low", "lowest"};
 static const char *const k_shaderload[LN_SET_SHADER_COUNT] = {"auto", "at_start", "when_needed"};
@@ -27,7 +27,7 @@ static const float k_fsr3_ratio[LN_SET_Q_COUNT] = {0.f, 1.0f, 1.5f, 1.7f, 2.0f, 
 
 const char *ln_settings_window_name(LnSetWindow w) { return (unsigned)w < 2 ? k_window[w] : "?"; }
 const char *ln_settings_upscaler_name(LnSetUpscaler u) { return (unsigned)u < 4 ? k_upscaler[u] : "?"; }
-const char *ln_settings_framegen_name(LnSetFrameGen f) { return (unsigned)f < LN_SET_FG_COUNT ? k_framegen[f] : "?"; }
+const char *ln_settings_framegen_name(LnSetFrameGen f) { return (unsigned)f < 3 ? k_framegen[f] : "?"; }
 const char *ln_settings_tex_compression_name(LnSetTexCompression t) { return (unsigned)t < LN_SET_TEX_COUNT ? k_texcomp[t] : "?"; }
 const char *ln_settings_shader_load_name(LnSetShaderLoad l) { return (unsigned)l < LN_SET_SHADER_COUNT ? k_shaderload[l] : "?"; }
 const char *ln_settings_tex_detail_name(LnSetTexDetail t) { return (unsigned)t < LN_SET_DETAIL_COUNT ? k_texdetail[t] : "?"; }
@@ -292,7 +292,7 @@ uint32_t ln_settings_parse(const char *text, LnUserSettings *s, char *log, size_
             } else if (hdr && !strcmp(k, "paper_white_nits")) {
                 bit = 7; if (!ln_settings_parse_hdr_nits(v, &s->hdr_paper_white_nits)) goto badval;
             } else if (fg && !strcmp(k, "frame_generation")) {
-                bit = 8; if ((i = pick(v, k_framegen, LN_SET_FG_COUNT)) < 0) goto badval; s->framegen = (LnSetFrameGen)i;
+                bit = 8; if ((i = pick(v, k_framegen, 3)) < 0) goto badval; s->framegen = (LnSetFrameGen)i;
             } else if (fg && !strcmp(k, "reflex")) {
                 bit = 10;
                 if (!strcmp(v, "on")) s->reflex = true; else if (!strcmp(v, "off")) s->reflex = false; else goto badval;
@@ -356,7 +356,7 @@ size_t ln_settings_write(const LnUserSettings *s, char *out, size_t cap) {
         "peak_nits = %s\n"
         "paper_white_nits = %s\n"
         "\n[framegen]\n"
-        "# off | dlss (DLSS FG, RTX 40/50+, with DLSS) | fsr (FSR FG, with FSR) | dlss_legacy (DLSS FG for RTX 20/30, with DLSS)\n"
+        "# off | dlss (DLSS Frame Generation, with the DLSS upscaler) | fsr (FSR Frame Generation, with the FSR upscaler)\n"
         "# Read once at start-up.\n"
         "frame_generation = %s\n"
         "# on | off: NVIDIA Reflex with DLSS. Always on with DLSS Frame Generation.\n"
@@ -401,12 +401,12 @@ LnSetUpscaler ln_settings_resolve_upscaler(LnSetUpscaler want, bool dlss_can_run
 
 bool ln_settings_fg_fits(LnSetFrameGen fg, LnSetUpscaler resolved) {
     return fg == LN_SET_FG_OFF ||
-           ((fg == LN_SET_FG_DLSS || fg == LN_SET_FG_DLSS_LEGACY) && resolved == LN_SET_UP_DLSS) ||
+           (fg == LN_SET_FG_DLSS && resolved == LN_SET_UP_DLSS) ||
            (fg == LN_SET_FG_FSR && resolved == LN_SET_UP_FSR3);
 }
 bool ln_settings_reflex_on(const LnUserSettings *s, LnSetUpscaler resolved) {
     if (resolved != LN_SET_UP_DLSS) return false;
-    return s->framegen == LN_SET_FG_DLSS || s->framegen == LN_SET_FG_DLSS_LEGACY || s->reflex;
+    return s->framegen == LN_SET_FG_DLSS || s->reflex;
 }
 
 static bool settings_path(char *out, size_t cap) {
