@@ -82,6 +82,7 @@ struct LauncherApp {
     std::wstring gpu_name = L"Detecting GPU...";
     std::wstring settings_summary = L"Default (Auto Upscaler / Native)";
     bool has_bc7 = false;
+    bool has_sidecars = false;
     bool is_installed = false;
     bool force_setup = false;
 
@@ -155,6 +156,13 @@ static std::string w_to_utf8(const std::wstring &s) {
 static bool file_exists(const std::wstring &p) {
     DWORD a = GetFileAttributesW(p.c_str());
     return a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY);
+}
+
+static bool file_nonempty(const std::wstring &p) {
+    WIN32_FILE_ATTRIBUTE_DATA fad{};
+    if (!GetFileAttributesExW(p.c_str(), GetFileExInfoStandard, &fad)) return false;
+    if (fad.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) return false;
+    return fad.nFileSizeHigh > 0 || fad.nFileSizeLow > 0;
 }
 
 static bool dir_exists(const std::wstring &p) {
@@ -325,6 +333,9 @@ static void refresh_install_state(LauncherApp &app) {
         file_exists(app.install_root + L"\\bin\\game.dll") &&
         file_exists(app.install_root + L"\\data\\game.romfs");
     const bool has_bc7 = file_exists(app.install_root + L"\\bc7cache\\bc7cache.idx");
+    const bool has_sidecars =
+        file_nonempty(app.install_root + L"\\shaders\\shaders.devftz.hotcs.g28.lnsb") &&
+        file_nonempty(app.install_root + L"\\shaders\\shaders.devftz.hotgfx.g31.lnsb");
 
     // Parse active settings summary from save\lantern-settings.ini (outside app.mtx)
     std::wstring summary = L"Upscaler: Auto (DLSS / FSR)  |  Output: Native Display";
@@ -359,6 +370,7 @@ static void refresh_install_state(LauncherApp &app) {
     std::lock_guard<std::mutex> lk(app.mtx);
     app.is_installed = installed;
     app.has_bc7 = has_bc7;
+    app.has_sidecars = has_sidecars;
     app.settings_summary = std::move(summary);
     if (!app.worker_running.load()) {
         app.mode = (installed && !app.force_setup) ? UiMode::Hub : UiMode::Setup;
@@ -1089,7 +1101,7 @@ static void render_app(LauncherApp &app) {
     UiMode cur_mode;
     int pct;
     std::wstring stage, detail, err, settings_summary;
-    bool has_bc7 = false, force_setup = false, is_installed = false;
+    bool has_bc7 = false, has_sidecars = false, force_setup = false, is_installed = false;
     uint64_t install_start_ms = 0;
     {
         std::lock_guard<std::mutex> lk(app.mtx);
@@ -1100,6 +1112,7 @@ static void render_app(LauncherApp &app) {
         err = app.last_error;
         settings_summary = app.settings_summary;
         has_bc7 = app.has_bc7;
+        has_sidecars = app.has_sidecars;
         force_setup = app.force_setup;
         is_installed = app.is_installed;
         install_start_ms = app.install_start_ms;
@@ -1245,7 +1258,8 @@ static void render_app(LauncherApp &app) {
         // 2x2 Utility Grid
         float gx = 36, gy = 316, gw = (W - 72 - 18) * 0.5f, gh = 68;
         draw_button(app, br, BTN_SETTINGS,        { gx,           gy,      gw, gh }, L"Graphics & Upscaler Settings", false, true);
-        draw_button(app, br, BTN_REBUILD_SHADERS, { gx + gw + 18, gy,      gw, gh }, L"Rebuild GPU Shader Cache",     false, true);
+        draw_button(app, br, BTN_REBUILD_SHADERS, { gx + gw + 18, gy,      gw, gh },
+                    has_sidecars ? L"Rebuild GPU Shader Cache" : L"Build Optimized Shaders (Recommended)", false, true);
         draw_button(app, br, BTN_BUILD_BC7,       { gx,           gy + 84, gw, gh },
                     has_bc7 ? L"Rebuild BC7 Texture Cache (Installed)" : L"Build BC7 Texture Cache (Save VRAM)", false, true);
         draw_button(app, br, BTN_OPEN_SAVE,       { gx + gw + 18, gy + 84, gw, gh }, L"Open Save Data Folder",        false, true);
@@ -1318,9 +1332,18 @@ static void handle_click(LauncherApp &app, int id) {
             ShellExecuteW(app.hwnd, L"open", exe.c_str(), NULL, app.install_root.c_str(), SW_SHOWNORMAL);
             break;
         }
-        case BTN_REBUILD_SHADERS:
-            run_recompiler_async(app, L"rebuild-shaders", false);
+        case BTN_REBUILD_SHADERS: {
+            bool have_sc = false;
+            {
+                std::lock_guard<std::mutex> lk(app.mtx);
+                have_sc = app.has_sidecars;
+            }
+            if (!have_sc && file_exists(app.install_root + L"\\shaders\\shaders.devftz.lnsb"))
+                run_recompiler_async(app, L"build-sidecars", false);
+            else
+                run_recompiler_async(app, L"rebuild-shaders", false);
             break;
+        }
         case BTN_BUILD_BC7:
             run_recompiler_async(app, L"build-bc7", false);
             break;
