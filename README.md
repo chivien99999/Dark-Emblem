@@ -54,7 +54,7 @@
 
 ## Quick Start
 
-1. Download **`DarkEmblem-Setup-v1.2.0.zip`** from the [**Releases**](https://github.com/chivien99999/Dark-Emblem/releases/latest) page and extract it to a folder with at least **40 GB** of free disk space (for example `C:\Games\DarkEmblem`).
+1. Download **`DarkEmblem-Setup-v1.2.1.zip`** from the [**Releases**](https://github.com/chivien99999/Dark-Emblem/releases/latest) page and extract it to a folder with at least **40 GB** of free disk space (for example `C:\Games\DarkEmblem`).
 2. Double-click **`Launcher.exe`**.
 3. Drag and drop your own Switch 2 backup onto the launcher window (or click **Select .nup File...** / **Select exefs+romfs Folder...**).
 4. *(Optional)* Check **Build BC7 Texture Cache** if your GPU has 8–12 GB VRAM.
@@ -90,7 +90,7 @@ Dark Emblem accepts standard Switch 2 backup formats (`v1.2.0 / 131072`, base + 
 
 ## Troubleshooting & Support
 
-- **Upgrading from `v1.1.x` / `v1.2.0`?** Extract **`DarkEmblem-v1.2.0-UpgradePatch.zip`** over your existing install folder (no `game.dll` recompile needed!), open `Launcher.exe`, and click **Build Optimized Shaders (Recommended)** to generate the new GPU compute & graphics shader sidecars (`shaders.devftz.hotcs.g28.lnsb` + `shaders.devftz.hotgfx.g31.lnsb`).
+- **Upgrading from `v1.1.x` / `v1.2.0`?** Extract **`DarkEmblem-v1.2.1-UpgradePatch.zip`** over your existing install folder (no `game.dll` recompile needed!). If upgrading from `v1.1.x`, open `Launcher.exe` and click **Build Optimized Shaders (Recommended)** to generate the new GPU compute & graphics shader sidecars (`shaders.devftz.hotcs.g28.lnsb` + `shaders.devftz.hotgfx.g31.lnsb`). If upgrading from `v1.2.0`, no shader rebuild is needed.
 - **Updated your GPU driver?** Open `Launcher.exe` and click **Rebuild GPU Shader Cache** to refresh all 3 GPU shader packs (`shaders.devftz.lnsb`, `shaders.devftz.hotcs.g28.lnsb`, and `shaders.devftz.hotgfx.g31.lnsb`) for the new driver.
 - **Offline setup:** Download `toolchain-win64.zip` from the Releases page and extract it into `<InstallDir>\toolchain\` before launching `Launcher.exe` — setup will use it offline without downloading anything.
 - **Save files & controls:** Stored locally under `<InstallDir>\save\` (`hzinput.ini` for keyboard/mouse/gamepad bindings, `lantern-settings.ini` for graphics settings).

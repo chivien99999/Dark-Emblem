@@ -1246,7 +1246,7 @@ static void render_app(LauncherApp &app) {
         app.rt->DrawText(ready, (UINT32)wcslen(ready), app.tf_small, D2D1::RectF(60, 166, 520, 188), br);
 
         br->SetColor(hex_col(0xF5F6FA));
-        const wchar_t *ver = L"Dark Emblem  •  Native x86-64 (v1.2.0)";
+        const wchar_t *ver = L"Dark Emblem  •  Native x86-64 (v1.2.1)";
         app.rt->DrawText(ver, (UINT32)wcslen(ver), app.tf_head, D2D1::RectF(60, 194, 520, 224), br);
 
         br->SetColor(hex_col(0x9EA7BA));
