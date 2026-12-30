@@ -54,7 +54,7 @@
 
 ## Quick Start
 
-1. Download **`DarkEmblem-Setup-v1.3.1.zip`** from the [**Releases**](https://github.com/chivien99999/Dark-Emblem/releases/latest) page and extract it to a folder with at least **40 GB** of free disk space (for example `C:\Games\DarkEmblem`).
+1. Download **`DarkEmblem-Setup-v1.4.0.zip`** from the [**Releases**](https://github.com/chivien99999/Dark-Emblem/releases/latest) page and extract it to a folder with at least **40 GB** of free disk space (for example `C:\Games\DarkEmblem`).
 2. Double-click **`Launcher.exe`**.
 3. Drag and drop your own Switch 2 backup onto the launcher window (or click **Select .nup File...** / **Select exefs+romfs Folder...**).
 4. *(Optional)* Check **Build BC7 Texture Cache** if your GPU has 8–12 GB VRAM.
@@ -90,7 +90,10 @@ Dark Emblem accepts standard Switch 2 backup formats (`v1.2.0 / 131072`, base + 
 
 ## Troubleshooting & Support
 
-- **Upgrading from `v1.1.x` / `v1.2.x` / `v1.3.0`?** Extract **`DarkEmblem-v1.3.1-UpgradePatch.zip`** over your existing install folder (no `game.dll` recompile needed!). If upgrading from `v1.1.x`, open `Launcher.exe` and click **Build Optimized Shaders (Recommended)** to generate the new GPU compute & graphics shader sidecars (`shaders.devftz.hotcs.g28.lnsb` + `shaders.devftz.hotgfx.g31.lnsb`). If upgrading from `v1.2.x` or `v1.3.0`, no shader rebuild is needed.
+- **Upgrading from `v1.1.x` / `v1.2.x` / `v1.3.x`?**
+  - **Quick runtime upgrade (no recompile needed to play):** Extract **`DarkEmblem-v1.4.0-UpgradePatch.zip`** over your existing install folder. Your existing `bin/game.dll`, `shaders/`, and `save/` are preserved untouched, and you immediately get all Unified v3 engine/runtime upgrades (T12 zero-bubble texture auto-publish, demand-driven sparse VRAM snapshots, snap-ring/`ww_slow` wait removals, and zero-overhead Unified Quiet Mode).
+  - **Full v1.4.0 parity (recommended recompile):** To also get the **Wave 13 `r72` AVX2 SIMD fixes + `arm2x` codegen updates** in `bin/game.dll` and the **`LIFTER_REV 30` Track A zero-stutter shaders**, extract **`DarkEmblem-Setup-v1.4.0.zip`** (or delete `bin/game.dll` + `shaders/` while keeping `save/`) and run **`Launcher.exe` -> INSTALL & RECOMPILE**.
+  - **Opt-in diagnostic logging:** Normal gameplay runs in zero-overhead Quiet Mode by default. Set `NXB_PLAY_LOG=1` before launching `Play.exe` to re-enable error logging.
 - **Updated your GPU driver?** Open `Launcher.exe` and click **Rebuild GPU Shader Cache** to refresh all 3 GPU shader packs (`shaders.devftz.lnsb`, `shaders.devftz.hotcs.g28.lnsb`, and `shaders.devftz.hotgfx.g31.lnsb`) for the new driver.
 - **Offline setup:** Download `toolchain-win64.zip` from the Releases page and extract it into `<InstallDir>\toolchain\` before launching `Launcher.exe` — setup will use it offline without downloading anything.
 - **Save files & controls:** Stored locally under `<InstallDir>\save\` (`hzinput.ini` for keyboard/mouse/gamepad bindings, `lantern-settings.ini` for graphics settings).
