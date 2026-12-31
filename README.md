@@ -54,7 +54,7 @@
 
 ## Quick Start
 
-1. Download **`DarkEmblem-Setup-v1.4.0.zip`** from the [**Releases**](https://github.com/chivien99999/Dark-Emblem/releases/latest) page and extract it to a folder with at least **40 GB** of free disk space (for example `C:\Games\DarkEmblem`).
+1. Download **`DarkEmblem-Setup-v1.4.1.zip`** from the [**Releases**](https://github.com/chivien99999/Dark-Emblem/releases/latest) page and extract it to a folder with at least **40 GB** of free disk space (for example `C:\Games\DarkEmblem`).
 2. Double-click **`Launcher.exe`**.
 3. Drag and drop your own Switch 2 backup onto the launcher window (or click **Select .nup File...** / **Select exefs+romfs Folder...**).
 4. *(Optional)* Check **Build BC7 Texture Cache** if your GPU has 8–12 GB VRAM.
@@ -90,9 +90,9 @@ Dark Emblem accepts standard Switch 2 backup formats (`v1.2.0 / 131072`, base + 
 
 ## Troubleshooting & Support
 
-- **Upgrading from `v1.1.x` / `v1.2.x` / `v1.3.x`?**
-  - **Quick runtime upgrade (no recompile needed to play):** Extract **`DarkEmblem-v1.4.0-UpgradePatch.zip`** over your existing install folder. Your existing `bin/game.dll`, `shaders/`, and `save/` are preserved untouched, and you immediately get all Unified v3 engine/runtime upgrades (T12 zero-bubble texture auto-publish, demand-driven sparse VRAM snapshots, snap-ring/`ww_slow` wait removals, and zero-overhead Unified Quiet Mode).
-  - **Full v1.4.0 parity (recommended recompile):** To also get the **Wave 13 `r72` AVX2 SIMD fixes + `arm2x` codegen updates** in `bin/game.dll` and the **`LIFTER_REV 30` Track A zero-stutter shaders**, extract **`DarkEmblem-Setup-v1.4.0.zip`** (or delete `bin/game.dll` + `shaders/` while keeping `save/`) and run **`Launcher.exe` -> INSTALL & RECOMPILE**.
+- **Upgrading from `v1.4.0` (or `v1.1.x`–`v1.3.x`)?**
+  - **From `v1.4.0` — Upgrade Patch is all you need (NO recompile required):** Extract **`DarkEmblem-v1.4.1-UpgradePatch.zip`** over your existing install folder. Your existing `bin/game.dll`, `shaders/` (`LIFTER_REV 30` is unchanged!), and `save/` stay untouched, and you immediately get the full Director's Cut engine (`c34b1e2` / `MANIFEST af911dc1111f`: Stage R1+R2 8–10 GB VRAM slab-hole recovery `-2.75 GiB`, demand-driven multi-threaded prep, `mem_coherence`/`gtex_watch` wait elimination, and net FPS gains). *(Optional: `v1.4.1` also bundles 5 newer `r72` AVX2 SIMD edge-case soundness fixes in `recompiler.exe`; to bake those into `bin/game.dll` while keeping your existing `shaders/` and `save/`, delete only `bin/game.dll` and run `Launcher.exe` -> INSTALL & RECOMPILE.)*
+  - **From `v1.1.x` / `v1.2.x` / `v1.3.x`:** Extracting **`DarkEmblem-v1.4.1-UpgradePatch.zip`** works immediately with no recompile to get all `v1.4.1` engine/VRAM/FPS improvements; for full `v1.4.1` parity including `r72` AVX2 SIMD fixes (`bin/game.dll`) and `LIFTER_REV 30` zero-stutter shaders (`shaders/`), delete `bin/game.dll` + `shaders/` (keep `save/`!) and run **`Launcher.exe` -> INSTALL & RECOMPILE** (or do a fresh install with **`DarkEmblem-Setup-v1.4.1.zip`**).
   - **Opt-in diagnostic logging:** Normal gameplay runs in zero-overhead Quiet Mode by default. Set `NXB_PLAY_LOG=1` before launching `Play.exe` to re-enable error logging.
 - **Updated your GPU driver?** Open `Launcher.exe` and click **Rebuild GPU Shader Cache** to refresh all 3 GPU shader packs (`shaders.devftz.lnsb`, `shaders.devftz.hotcs.g28.lnsb`, and `shaders.devftz.hotgfx.g31.lnsb`) for the new driver.
 - **Offline setup:** Download `toolchain-win64.zip` from the Releases page and extract it into `<InstallDir>\toolchain\` before launching `Launcher.exe` — setup will use it offline without downloading anything.

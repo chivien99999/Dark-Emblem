@@ -334,8 +334,10 @@ static void refresh_install_state(LauncherApp &app) {
         file_exists(app.install_root + L"\\data\\game.romfs");
     const bool has_bc7 = file_exists(app.install_root + L"\\bc7cache\\bc7cache.idx");
     const bool has_sidecars =
-        file_nonempty(app.install_root + L"\\shaders\\shaders.devftz.hotcs.g28.lnsb") &&
-        file_nonempty(app.install_root + L"\\shaders\\shaders.devftz.hotgfx.g31.lnsb");
+        (file_nonempty(app.install_root + L"\\shaders\\shaders.devftz.hotcs.g28.lnsb") &&
+         file_nonempty(app.install_root + L"\\shaders\\shaders.devftz.hotgfx.g31.lnsb")) ||
+        (file_nonempty(app.install_root + L"\\shaders\\shaders.hotcs.g28.lnsb") &&
+         file_nonempty(app.install_root + L"\\shaders\\shaders.hotgfx.g31.lnsb"));
 
     // Parse active settings summary from save\lantern-settings.ini (outside app.mtx)
     std::wstring summary = L"Upscaler: Auto (DLSS / FSR)  |  Output: Native Display";
@@ -1246,7 +1248,7 @@ static void render_app(LauncherApp &app) {
         app.rt->DrawText(ready, (UINT32)wcslen(ready), app.tf_small, D2D1::RectF(60, 166, 520, 188), br);
 
         br->SetColor(hex_col(0xF5F6FA));
-        const wchar_t *ver = L"Dark Emblem  •  Native x86-64 (v1.4.0)";
+        const wchar_t *ver = L"Dark Emblem  •  Native x86-64 (v1.4.1)";
         app.rt->DrawText(ver, (UINT32)wcslen(ver), app.tf_head, D2D1::RectF(60, 194, 520, 224), br);
 
         br->SetColor(hex_col(0x9EA7BA));
@@ -1332,18 +1334,9 @@ static void handle_click(LauncherApp &app, int id) {
             ShellExecuteW(app.hwnd, L"open", exe.c_str(), NULL, app.install_root.c_str(), SW_SHOWNORMAL);
             break;
         }
-        case BTN_REBUILD_SHADERS: {
-            bool have_sc = false;
-            {
-                std::lock_guard<std::mutex> lk(app.mtx);
-                have_sc = app.has_sidecars;
-            }
-            if (!have_sc && file_exists(app.install_root + L"\\shaders\\shaders.devftz.lnsb"))
-                run_recompiler_async(app, L"build-sidecars", false);
-            else
-                run_recompiler_async(app, L"rebuild-shaders", false);
+        case BTN_REBUILD_SHADERS:
+            run_recompiler_async(app, L"rebuild-shaders", false);
             break;
-        }
         case BTN_BUILD_BC7:
             run_recompiler_async(app, L"build-bc7", false);
             break;
